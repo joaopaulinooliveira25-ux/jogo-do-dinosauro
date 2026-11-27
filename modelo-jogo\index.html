@@ -1,48 +1,70 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoboGeo - Corrida dos Biomas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo" id="containerJogo">
+    <!-- Cabeçalho com placar, vidas e botão de tema -->
+    <header class="barra-topo">
+      <div class="info-status">
+        <span class="etiqueta" id="textoRodada">País: 1 / 10</span>
+        <span class="etiqueta" id="textoPontos">Pontos: 0</span>
+        <span class="etiqueta vidas" id="textoVidas" aria-label="Vidas restantes">❤️❤️❤️</span>
       </div>
-    </div>
+      <button type="button" class="botao-tema" id="botaoTema" aria-label="Alternar tema claro e escuro">
+        ☀️ / 🌙
+      </button>
+    </header>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Área principal onde acontece a corrida e os hologramas -->
+    <section class="palco-jogo" aria-label="Tela do jogo">
+      <canvas id="telaJogo" width="800" height="360"></canvas>
+
+      <!-- Cartão holográfico com a dica rápida após cada portal ou colisão -->
+      <div class="aviso-feedback oculto" id="avisoFeedback" role="status" aria-live="polite">
+        <strong id="tituloFeedback"></strong>
+        <p id="mensagemFeedback"></p>
+      </div>
+
+      <!-- Tela inicial sobreposta -->
+      <div class="tela-sobreposta" id="telaInicio">
+        <h1>🤖 RoboGeo</h1>
+        <p>Ajude o robô explorador a pular obstáculos no laboratório e escolher o portal com o <strong>bioma ou clima certo</strong> de cada país!</p>
+        <ul class="regras-rapidas">
+          <li><strong>Pular obstáculo:</strong> Toque em PULAR ou aperte Espaço / Seta para cima.</li>
+          <li><strong>Nos portais:</strong> Escolha o botão do bioma ou clima correto do país exibido.</li>
+        </ul>
+        <button type="button" class="botao-principal" id="botaoIniciar">Começar Missão</button>
+      </div>
+
+      <!-- Tela final de vitória ou derrota -->
+      <div class="tela-sobreposta oculto" id="telaFim">
+        <h2 id="tituloFim">Missão Concluída!</h2>
+        <p id="resumoFim"></p>
+        <button type="button" class="botao-principal" id="botaoReiniciar">Jogar Novamente</button>
+      </div>
+    </section>
+
+    <!-- Controles grandes (mínimo 44px) para computador e celular -->
+    <footer class="painel-controles">
+      <button type="button" class="botao-acao botao-pular" id="botaoPular">
+        ⬆️ PULAR OBSTÁCULO
+      </button>
+
+      <div class="grupo-portais oculto" id="grupoPortais">
+        <p class="pergunta-portal" id="perguntaPortal">Qual o bioma/clima de: <strong id="nomePaisPortal">---</strong>?</p>
+        <div class="botoes-opcoes">
+          <button type="button" class="botao-acao botao-opcao" id="botaoOpcao1">Opção 1</button>
+          <button type="button" class="botao-acao botao-opcao" id="botaoOpcao2">Opção 2</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
