@@ -1,16 +1,27 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "robogeo",
+  "title": "RoboGeo",
+  "author": "j.oliveira.xr",
+  "authorClass": "8º ano",
+  "discipline": "Geografia",
+  "grades": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano"
+  ],
+  "tags": [
+    "geografia",
+    "biomas",
+    "climas",
+    "paises",
+    "corrida"
+  ],
+  "description": "Controle um robô explorador em um laboratório futurista, pule obstáculos e escolha o portal com o bioma ou clima certo de 10 países sorteados.",
+  "instructions": "Toque em PULAR (ou aperte Espaço / Seta para cima) para desviar das barreiras de energia. Quando aparecer o portal de um país, clique no botão com o bioma ou clima correspondente.",
+  "duration": "3 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-27"
 }
